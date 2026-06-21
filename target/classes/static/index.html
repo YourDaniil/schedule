@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание занятий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Расписание занятий</h1>
+      <p>Интерактивная доска учебного процесса</p>
+    </header>
+
+    <div class="action-bar">
+      <div class="filter-wrapper">
+        <select id="filter-weekday">
+          <option value="all">Все дни недели</option>
+          <option value="1">Понедельник</option>
+          <option value="2">Вторник</option>
+          <option value="3">Среда</option>
+          <option value="4">Четверг</option>
+          <option value="5">Пятница</option>
+          <option value="6">Суббота</option>
+          <option value="0">Воскресенье</option>
+        </select>
+      </div>
+      <div class="filter-wrapper">
+        <select id="filter-type">
+          <option value="all">Все типы занятий</option>
+          <option value="Lecture">Лекции</option>
+          <option value="Practice">Практики</option>
+          <option value="Lab">Лабораторные работы</option>
+          <option value="Exam">Экзамены</option>
+          <option value="Other">Другое</option>
+        </select>
+      </div>
+      <button id="btn-open-add" class="btn btn-primary">+ Добавить занятие</button>
+    </div>
+
+
+    <div id="loading" class="info-message">Загрузка расписания с сервера...</div>
+    
+    <main class="board-layout hidden" id="board-layout">
+      <section class="board-column" id="col-scheduled-wrapper">
+        <div class="column-header bg-scheduled">
+          <h2>Предстоит</h2>
+          <span class="count-badge" id="count-scheduled">0</span>
+        </div>
+        <div class="cards-container" id="cards-scheduled">
+        </div>
+      </section>
+
+      <section class="board-column" id="col-completed-wrapper">
+        <div class="column-header bg-completed">
+          <h2>Завершено</h2>
+          <span class="count-badge" id="count-completed">0</span>
+        </div>
+        <div class="cards-container" id="cards-completed">
+
+        </div>
+      </section>
+
+      <section class="board-column" id="col-cancelled-wrapper">
+        <div class="column-header bg-cancelled">
+          <h2>Отменено</h2>
+          <span class="count-badge" id="count-cancelled">0</span>
+        </div>
+        <div class="cards-container" id="cards-cancelled">
+
+        </div>
+      </section>
+    </main>
+
+
+    <footer class="footer">
+      <p>Курсовой проект, Слепов Д.Д., УИТ-311</p>
+    </footer>
+  </div>
+
+
+  <div class="modal-backdrop hidden" id="form-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="form-heading">Добавить новое занятие</h2>
+        <button class="btn-close" id="btn-close-modal">&times;</button>
+      </div>
+      
+      <form id="lesson-form">
+        <input type="hidden" id="lesson-id" value="">
+        
+        <div class="form-group">
+          <label for="lesson-title">Название предмета *</label>
+          <input type="text" id="lesson-title" required placeholder="Например: Базы данных">
+        </div>
+
+        <div class="form-group">
+          <label for="lesson-type">Тип занятия *</label>
+          <select id="lesson-type" required>
+            <option value="Lecture">Лекция</option>
+            <option value="Practice">Практика</option>
+            <option value="Lab">Лабораторная работа</option>
+            <option value="Exam">Экзамен</option>
+            <option value="Other">Другое</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="lesson-teacher">Преподаватель *</label>
+          <input type="text" id="lesson-teacher" required placeholder="ФИО преподавателя">
+        </div>
+
+        <div class="form-group">
+          <label for="lesson-room">Аудитория *</label>
+          <input type="text" id="lesson-room" required placeholder="Например: ауд. 105">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lesson-date">Дата *</label>
+            <input type="date" id="lesson-date" required>
+          </div>
+          <div class="form-group">
+            <label for="lesson-time">Время *</label>
+            <input type="text" id="lesson-time" required placeholder="Например: 13:45 - 15:15">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lesson-status">Статус</label>
+          <select id="lesson-status">
+            <option value="scheduled">Предстоит (активное)</option>
+            <option value="completed">Завершено</option>
+            <option value="cancelled">Отменено</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Отмена</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
